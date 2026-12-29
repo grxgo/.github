@@ -36,11 +36,6 @@ on:
           Maven packages are repository-scoped, so the caller's GITHUB_TOKEN
           cannot read them.
         required: false
-      PACKAGES_READ_TOKEN:
-        description: >-
-          Former name of PLATFORM_MAVEN_ARTIFACTS_TOKEN, accepted until every
-          caller pinned to an older commit has moved.
-        required: false
     inputs:
       chart-path:
         description: Path to the Helm chart directory
@@ -238,7 +233,7 @@ jobs:
           # artifacts from GitHub Packages (platform-parent); never lands in
           # a layer, unused by Dockerfiles that don't mount it
           secrets: |
-            github_token=${{ secrets.PLATFORM_MAVEN_ARTIFACTS_TOKEN || secrets.PACKAGES_READ_TOKEN || secrets.GITHUB_TOKEN }}
+            github_token=${{ secrets.PLATFORM_MAVEN_ARTIFACTS_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Install cosign
         if: steps.version.outputs.skip == 'false' && inputs.sign
