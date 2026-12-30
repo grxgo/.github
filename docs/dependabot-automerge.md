@@ -32,6 +32,10 @@ for all callers at once.
 The merge is made as the app, not with `GITHUB_TOKEN`: a merge by
 `GITHUB_TOKEN` does not start the release pipeline on `main`.
 
+A pull request that already has auto-merge switched on is left alone. A commit
+someone else pushes onto it starts the workflow with Actions secrets, and the
+app's credentials are not among them.
+
 ## Caller
 
 ```yaml
