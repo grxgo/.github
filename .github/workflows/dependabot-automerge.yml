@@ -10,7 +10,10 @@ on:
 
 jobs:
   automerge:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    # A run started by a later push from someone else reads Actions secrets, where the app is unknown.
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]'
+      && github.event.pull_request.auto_merge == null
     runs-on: ubuntu-latest
     steps:
       - name: Read what the update changes
